@@ -1,0 +1,61 @@
+# Time: 231010 12:00:00
+# User@Host: app_user[10.0.0.5] @  [10.0.0.5]
+# Query_time: 12.000500  Lock_time: 0.000000 Rows_sent: 50
+SELECT * FROM orders WHERE status = 'pending';
+
+# Time: 231010 12:05:00
+# User@Host: analytics[10.0.0.12] @  [10.0.0.12]
+# Query_time: 0.500000  Lock_time: 0.000000 Rows_sent: 1
+SELECT count(*) FROM users;
+
+# Time: 231010 12:10:00
+# User@Host: cron_job[127.0.0.1] @ localhost []
+# Query_time: 45.120000  Lock_time: 0.000200 Rows_sent: 10000
+SELECT * FROM transactions 
+WHERE created_at < '2022-01-01'
+ORDER BY id DESC;
+
+# Time: 231010 12:15:00
+# User@Host: app_user[10.0.0.5] @  [10.0.0.5]
+# Query_time: 1.200000  Lock_time: 0.000000 Rows_sent: 10
+UPDATE users SET last_login = NOW() WHERE id = 505;
+
+# Time: 231010 12:20:00
+# User@Host: dba[192.168.1.10] @ server1 [192.168.1.10]
+# Query_time: 15.250000  Lock_time: 0.000300 Rows_sent: 3
+ALTER TABLE accounts ADD COLUMN is_active TINYINT(1) DEFAULT 1;
+
+# Time: 231010 12:25:00
+# User@Host: backup[10.0.0.20] @  [10.0.0.20]
+# Query_time: 0.900000  Lock_time: 0.000000 Rows_sent: 0
+DELETE FROM logs WHERE created_at < '2023-01-01';
+
+# Time: 231010 12:30:00
+# User@Host: reporting[172.16.0.8] @  [172.16.0.8]
+# Query_time: 22.430000  Lock_time: 0.000100 Rows_sent: 2500
+SELECT user_id, COUNT(*) FROM events
+WHERE event_type = 'login'
+GROUP BY user_id;
+
+# Time: 231010 12:35:00
+# User@Host: app_user[10.0.0.5] @  [10.0.0.5]
+# Query_time: 3.750000  Lock_time: 0.000000 Rows_sent: 30
+SELECT * FROM products WHERE discontinued = 0;
+
+# Time: 231010 12:40:00
+# User@Host: cron_job[127.0.0.1] @ localhost []
+# Query_time: 54.890000  Lock_time: 0.000150 Rows_sent: 5001
+SELECT * FROM logs 
+WHERE severity = 'ERROR'
+AND log_time > '2023-09-01'
+ORDER BY log_time DESC;
+
+# Time: 231010 12:45:00
+# User@Host: admin[10.1.1.1] @  [10.1.1.1]
+# Query_time: 10.000001  Lock_time: 0.000045 Rows_sent: 1
+ANALYZE TABLE sessions;
+
+# Time: 231010 12:50:00
+# User@Host: script[192.168.10.4] @  [192.168.10.4]
+# Query_time: 0.330000  Lock_time: 0.000000 Rows_sent: 120
+SELECT id FROM customers WHERE region = 'US';
